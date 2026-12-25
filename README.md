@@ -122,3 +122,17 @@ The `results/` folder holds the 25 December 2026 run with a frozen image encoder
   The photos are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); those in `docs/app/` are cropped and one has a heatmap drawn over it.
 - MetaBlock: Pacheco and Krohling (2021); formula follows github.com/paaatcha/MetaBlock.
 - HAM10000: Tschandl et al. (2018), Scientific Data 5, 180161.
+
+---
+
+## 👤 Author
+
+<div align="center">
+
+**Bollu Jnana Keerthana**
+
+B.Tech Computer Science and Engineering · SRM Institute of Science and Technology
+
+[GitHub](https://github.com/Jnana1964)
+
+</div>
