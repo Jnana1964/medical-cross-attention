@@ -133,6 +133,6 @@ The `results/` folder holds the 25 December 2026 run with a frozen image encoder
 
 B.Tech Computer Science and Engineering · SRM Institute of Science and Technology
 
-[GitHub](https://github.com/Jnana1964)
+[GitHub](https://github.com/Jnana1964) . [Portfolio](https://jnana1964.github.io) . jnanabollu@gmail.com
 
 </div>
