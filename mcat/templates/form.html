@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="home">
+  <section class="intro">
+    <h1>Check a skin lesion from a photo and a few answers</h1>
+    <p class="lead quiet">For health workers deciding whether a patient should see a dermatologist.</p>
+    <div class="guide">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>1</b><span>You add a photo and what you know about the patient.</span></li>
+        <li><b>2</b><span>The model reads the photo and the answers together. If a missing answer matters, it asks.</span></li>
+        <li><b>3</b><span>You get a referral recommendation and the reasons for it.</span></li>
+      </ol>
+      <h2>Taking a good photo</h2>
+      <div class="tips">
+        <figure><svg viewBox="0 0 100 100" role="img" aria-label="One lesion filling the middle of the frame"><rect width="100" height="100" fill="#e9c3a8"/><path d="M50 27c15-1 26 9 25 23S64 75 49 75 25 65 26 50s10-22 24-23Z" fill="#6d3f2c"/><path d="M52 36c8 0 14 5 13 13s-8 12-15 11" fill="none" stroke="#8d5a42" stroke-width="5" stroke-linecap="round"/></svg><figcaption><strong>Good.</strong> Close, sharp, one lesion.</figcaption></figure>
+        <figure><svg viewBox="0 0 100 100" role="img" aria-label="Lesion very small in the frame"><rect width="100" height="100" fill="#e9c3a8"/><circle cx="58" cy="45" r="5" fill="#6d3f2c"/></svg><figcaption><strong>Too far.</strong> Move closer.</figcaption></figure>
+        <figure><svg viewBox="0 0 100 100" role="img" aria-label="Lesion out of focus"><defs><filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="100" height="100" fill="#e9c3a8"/><circle cx="50" cy="50" r="24" fill="#6d3f2c" filter="url(#blur)"/></svg><figcaption><strong>Blurred.</strong> Hold still, tap to focus.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <form class="card stack" action="/case" method="post" enctype="multipart/form-data">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="upload"><label class="field-label" for="photo">Photo of the lesion</label>
+      <input id="photo" type="file" name="photo" accept="image/jpeg,image/png" required></div>
+    <div>
+      <h2>About the patient and the lesion</h2>
+      <p class="quiet small">Leave anything you don’t know as “Not known”.</p>
+    </div>
+    <div class="pair">{% for f in fields if f.numeric or f.choices|length > 6 %}{% include "field.html" %}{% endfor %}</div>
+    <div>{% for f in fields if not f.numeric and f.choices|length <= 6 %}{% include "field.html" %}{% endfor %}</div>
+    <button class="button wide">Check this lesion</button>
+    <p class="quiet small">The photo stays on the computer running this tool. It is not sent anywhere else.</p>
+  </form>
+</div>
+{% endblock %}

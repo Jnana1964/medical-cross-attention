@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}One more question{% endblock %}
+{% block body %}
+<div class="asked">
+  <form class="card stack" method="post" action="{{ request.url.path }}/answer">
+    <div>
+      <p class="quiet small">Question {{ case.asked|length }} of at most {{ limit }}</p>
+      <h1>One more question</h1>
+      <p class="quiet" style="margin-top:8px">The tool needs to know more before it can decide. This answer is expected to help most.</p>
+    </div>
+    {% with f = case.question, input_name = "value" %}{% include "field.html" %}{% endwith %}
+    <div><button class="button">Continue</button></div>
+  </form>
+  <figure><img src="{{ photo }}" alt="The lesion photo you added"><figcaption>Your photo</figcaption></figure>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+torch>=2.4
+torchvision
+timm>=1.0
+numpy
+pandas>=2.2
+scipy
+scikit-learn>=1.5
+matplotlib
+pillow
+pyyaml
+fastapi
+uvicorn
+python-multipart
+jinja2
+httpx
+pytest

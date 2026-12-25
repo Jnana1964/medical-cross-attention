@@ -1,0 +1,9 @@
+data/
+work/*
+!work/app/
+work_*/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

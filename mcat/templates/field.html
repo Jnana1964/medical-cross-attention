@@ -1,0 +1,13 @@
+{% set key = input_name or f.name %}
+{% if f.numeric %}
+<div><label class="field-label" for="{{ key }}">{{ f.question }}</label>
+  <input id="{{ key }}" type="number" name="{{ key }}" min="0" max="120" step="any" inputmode="decimal" placeholder="Not known"></div>
+{% elif f.choices|length > 6 %}
+<div><label class="field-label" for="{{ key }}">{{ f.question }}</label>
+  <select id="{{ key }}" name="{{ key }}"><option value="">Not known</option>
+  {% for c in f.choices %}<option value="{{ c }}">{{ c|capitalize }}</option>{% endfor %}</select></div>
+{% else %}
+<fieldset class="row"><legend>{{ f.question }}</legend><div class="seg">
+  {% for c in f.choices %}<label><input type="radio" name="{{ key }}" value="{{ c }}"><span>{{ c|capitalize }}</span></label>{% endfor %}
+  <label><input type="radio" name="{{ key }}" value="" checked><span>Not known</span></label></div></fieldset>
+{% endif %}

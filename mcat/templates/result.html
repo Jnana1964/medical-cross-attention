@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Screening result{% endblock %}
+{% block body %}
+{% set r = case.referral %}
+<div class="stack">
+<section class="decision {{ r.level }}">
+  <h1>{{ {"urgent": "Refer to a dermatologist urgently", "refer": "Refer to a dermatologist", "none": "No referral rule was triggered"}[r.level] }}</h1>
+  {% if r.reasons %}<ul>{% for x in r.reasons %}<li>{{ x[0]|upper }}{{ x[1:] }}.</li>{% endfor %}</ul>
+  {% else %}<p>This is not an all-clear. This tool can miss cancer. If the lesion is new, changing or worrying, see a doctor.</p>{% endif %}
+  {% if case.photo_problem %}<p><strong>{{ case.photo_problem }}</strong></p>{% endif %}
+</section>
+
+<div class="result">
+  <section class="card">
+    <h2>Most likely: {{ predicted }}</h2>
+    <p class="quiet">Uncertainty {{ "%.0f"|format(100 * case.prediction.uncertainty) }}%. Above {{ "%.0f"|format(100 * policy.uncertainty) }}%, the tool always refers.</p>
+    <ul class="probs">{% for b in bars %}
+      <li><div><span>{{ b.name }}{% if b.cancer %} <span class="tag">cancer</span>{% endif %}</span><span class="n">{{ "%.0f"|format(100 * b.p) }}%</span></div>
+        <div class="track" aria-hidden="true"><div class="fill" style="width:{{ 100 * b.p }}%"></div></div></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>What the model looked at</h2>
+    <div class="photos">
+      <figure><img src="{{ photo }}" alt="The lesion photo"><figcaption>Your photo</figcaption></figure>
+      <figure><img src="{{ heatmap }}" alt="The photo with a heatmap"><figcaption>Yellow influenced the model most. It does not mark where cancer is.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Answers that mattered most</h2>
+    {% if case.explanation.factors %}
+    <p class="quiet small">How much each answer raised or lowered “{{ predicted }}”.</p>
+    <table>{% for x in case.explanation.factors[:4] %}
+      <tr><td>{{ labels[x.field] }}: {{ case.answers[x.field]|string|lower|replace(".0", "") }}</td>
+      <td>{% if x.effect|abs < 0.005 %}no real effect{% else %}{{ "raised" if x.effect > 0 else "lowered" }} by {{ "%.0f"|format(100 * x.effect|abs) }} points{% endif %}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p style="margin-top:8px">No answers were given, so this result rests on the photo alone. Adding the patient’s details can change it.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Case summary</h2>
+    <p style="margin-top:8px">{{ case.explanation.text }}</p>
+  </section>
+</div>
+
+<details class="card"><summary>Steps the agents took</summary>
+<ol>{% for e in case.log %}<li><strong>{{ e.action|replace("_", " ")|capitalize }}.</strong> {{ e.observation }}</li>{% endfor %}</ol></details>
+<div><a class="button" href="/">Screen another lesion</a></div>
+</div>
+{% endblock %}
